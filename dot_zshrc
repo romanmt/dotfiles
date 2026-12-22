@@ -52,8 +52,33 @@ source $ZSH/oh-my-zsh.sh
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-# Java from asdf, also needed to build Erlang
-[[ -f ~/.asdf/plugins/java/set-java-home.zsh ]] && source ~/.asdf/plugins/java/set-java-home.zsh
+# Set JAVA_HOME from asdf, also needed to build Erlang.
+# Reads .tool-versions directly: the asdf plugin's set-java-home.zsh launches
+# three programs before every prompt, which makes typing lag.
+_update_java_home() {
+  local dir=$PWD name version=$ASDF_JAVA_VERSION candidate rest java_bin
+  while [[ -z $version ]]; do
+    if [[ -r $dir/.tool-versions ]]; then
+      while read -r name candidate rest || [[ -n $name ]]; do
+        [[ $name == java ]] && version=$candidate && break
+      done < $dir/.tool-versions
+    fi
+    [[ $dir == / ]] && break
+    dir=${dir:h}
+  done
+  if [[ -z $version && -r ~/.tool-versions ]]; then
+    while read -r name candidate rest || [[ -n $name ]]; do
+      [[ $name == java ]] && version=$candidate && break
+    done < ~/.tool-versions
+  fi
+  java_bin=${ASDF_DATA_DIR:-$HOME/.asdf}/installs/java/$version/bin/java
+  if [[ -n $version && -x $java_bin ]]; then
+    export JAVA_HOME=${java_bin:A:h:h}
+    export JDK_HOME=$JAVA_HOME
+  fi
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _update_java_home
 export KERL_CONFIGURE_OPTIONS="--with-wx --with-odbc"
 
 # colorls

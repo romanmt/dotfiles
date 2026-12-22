@@ -14,7 +14,7 @@ This README is for me and for AI agents. Agents: read [Rules for AI agents](#rul
 
 | Area | What | Where it is defined |
 |---|---|---|
-| Package manager | Homebrew | `run_once_01_setup_homebrew.sh` |
+| Package manager | Homebrew | `run_once_01_setup_homebrew.sh`, `dot_zprofile` (PATH and environment) |
 | Language versions | asdf, with versions pinned in `~/.tool-versions` (chezmoi, ruby, nodejs, java, python) | `run_once_02_setup_asdf.sh`, `dot_tool-versions` |
 | Terminal | iTerm2 | `run_once_03_setup_iterm.sh` |
 | Shell | Oh My Zsh, zsh-autosuggestions, zsh-syntax-highlighting | `run_once_04_setup_ohmyzsh.sh`, `dot_zshrc` |
@@ -98,7 +98,7 @@ Powerlevel10k's instant prompt prints a large warning if anything writes to the 
 
 - Nothing may `echo` or print. Commands that might fail must send their errors to `/dev/null`.
 - Guard optional tools: `[[ -f file ]] && source file`, `command -v tool &> /dev/null`.
-- Keep startup fast. Avoid running `$(slow-command)` on every shell when a file can be sourced instead.
+- Keep startup fast. Avoid running `$(slow-command)` on every shell when a file can be sourced instead. Never launch programs from a `precmd` hook, because it delays every prompt.
 
 ### Public repo: secrets and work details
 

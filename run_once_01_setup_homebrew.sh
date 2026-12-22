@@ -20,9 +20,8 @@ function install_homebrew() {
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     if [ $? -eq 0 ]; then
         echo "✅ Homebrew installation successful."
-        # Add Homebrew to PATH for Apple Silicon Macs
+        # Make brew available to this script. New shells get it from dot_zprofile.
         if [[ $(uname -m) == "arm64" ]]; then
-            echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
             eval "$(/opt/homebrew/bin/brew shellenv)"
         fi
     else
