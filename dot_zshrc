@@ -58,8 +58,10 @@ export KERL_CONFIGURE_OPTIONS="--with-wx --with-odbc"
 
 # colorls
 if command -v colorls &> /dev/null; then
-  COLORLS_TAB_COMPLETE="$(dirname $(gem which colorls 2>/dev/null))/tab_complete.sh"
-  [[ -f "$COLORLS_TAB_COMPLETE" ]] && source "$COLORLS_TAB_COMPLETE"
+  # Glob for the newest installed version. `gem which` boots Ruby and adds seconds to startup.
+  colorls_tab_complete=(~/.asdf/installs/ruby/*/lib/ruby/gems/*/gems/colorls-*/lib/tab_complete.sh(N.nOn[1]))
+  (( $#colorls_tab_complete )) && source "$colorls_tab_complete[1]"
+  unset colorls_tab_complete
 
   alias ls='colorls --dark'                    # Colorful directory listing
   alias lc='colorls --dark -lA --sd'           # Long format with directories first
