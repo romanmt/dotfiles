@@ -88,6 +88,12 @@ if command -v colorls &> /dev/null; then
   (( $#colorls_tab_complete )) && source "$colorls_tab_complete[1]"
   unset colorls_tab_complete
 
+  # Run the newest installed colorls directly. The asdf shim adds about 3s per call.
+  # The aliases below expand through this one.
+  colorls_bin=(~/.asdf/installs/ruby/*/bin/colorls(N.nOn[1]))
+  (( $#colorls_bin )) && alias colorls="$colorls_bin[1]"
+  unset colorls_bin
+
   alias ls='colorls --dark'                    # Colorful directory listing
   alias lc='colorls --dark -lA --sd'           # Long format with directories first
   alias la='colorls --dark -la'                # Show all files including hidden ones
